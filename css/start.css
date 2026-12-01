@@ -249,9 +249,10 @@
 .prw-strip p{font-size:14.5px;line-height:1.65;color:#33475e}.prw-strip p+p{margin-top:8px}
 .prw-strip .text-link{white-space:nowrap;margin:0}
 @media(max-width:680px){.prw-band{padding:52px 0}.prw-strip{grid-template-columns:1fr;gap:18px;padding:22px}.prw-strip img{width:72px}}
-/* BITMi-Mitgliedschaft: weißes Badge in der Fußzeile, farbiges bei Kooperation */
-.footer-social .footer-bitmi{width:auto;height:auto;border:0;border-radius:6px;background:none;padding:0;margin-right:6px}
-.footer-social .footer-bitmi:hover{border:0;opacity:.85}
+/* BITMi-Mitgliedschaft: weißes Badge in der Fußzeile neben dem Logo, farbiges bei Kooperation */
+.footer-brandgroup{display:flex;align-items:center;gap:28px}
+.footer-brandgroup .footer-bitmi{display:block;line-height:0;padding-left:28px;border-left:1px solid #263d55}
+.footer-brandgroup .footer-bitmi:hover{opacity:.85}
 .footer-bitmi img{display:block;height:58px;width:auto}
 .trust-member{display:flex;align-items:center;gap:18px;margin-top:28px;max-width:460px}
 .trust-member a{flex:none;border-radius:6px}
