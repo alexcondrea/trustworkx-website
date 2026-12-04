@@ -10,9 +10,16 @@
   var items = [].slice.call(document.querySelectorAll('[data-reveal]'));
   if (items.length && 'IntersectionObserver' in window && !reduce.matches) {
     root.classList.add('js-reveal');
+    window.trustworkxReveal = true;
+    var start = performance.now(), firstBatch = 0;
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
+        /* Schon beim Laden sichtbare Elemente (große Bildschirme) kurz nach dem Hero einblenden */
+        if (performance.now() - start < 1200) {
+          entry.target.style.transitionDelay = (280 + firstBatch * 110) + 'ms';
+          firstBatch++;
+        }
         entry.target.classList.add('is-revealed');
         io.unobserve(entry.target);
       });
@@ -22,6 +29,8 @@
     reduce.addEventListener('change', function () {
       if (reduce.matches) items.forEach(function (el) { el.classList.add('is-revealed'); });
     });
+  } else {
+    root.classList.remove('js-reveal');
   }
 
   /* Weiches Scrollen mit kurzer Dämpfung; Dialoge und Popups scrollen nativ */
@@ -30,7 +39,7 @@
     var want = typeof window.Lenis === 'function' && finePointer.matches && !reduce.matches;
     if (want && !lenis) {
       lenis = new window.Lenis({
-        lerp: 0.14,
+        lerp: 0.11,
         wheelMultiplier: 1,
         smoothWheel: true,
         syncTouch: false,
