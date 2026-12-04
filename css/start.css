@@ -258,3 +258,32 @@
 .trust-member img{width:128px;height:auto}
 .trust-member p{font-size:13px;line-height:1.55;color:#527083}
 @media(max-width:680px){.trust-member img{width:96px}}
+/* Scrollgefühl Startseite: Lenis-Grundregeln (nur aktiv, wenn js/scroll.js Lenis startet) */
+html.lenis,html.lenis body{height:auto}
+.lenis:not(.lenis-autoToggle).lenis-stopped{overflow:clip}
+.lenis [data-lenis-prevent],.lenis dialog,.lenis .feature-popover{overscroll-behavior:contain}
+.lenis.lenis-smooth iframe{pointer-events:none}
+/* Mehr Luft zwischen Hero, „Zwei Wege“ und „Ein Blick in die Plattform“ */
+.cases.section{padding-top:72px;padding-bottom:108px}
+.platform.section{padding-top:108px}
+@media(max-width:680px){.cases.section{padding-top:48px;padding-bottom:70px}.platform.section{padding-top:70px}}
+/* Dezente Einblendung beim ersten Auftauchen (nur mit JavaScript und ohne „Bewegung reduzieren“) */
+.js-reveal [data-reveal]{opacity:0;transform:translate3d(0,14px,0);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1);transition-delay:var(--reveal-delay,0ms)}
+.js-reveal [data-reveal].is-revealed{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.js-reveal [data-reveal]{opacity:1;transform:none;transition:none}}
+@media print{.js-reveal [data-reveal]{opacity:1;transform:none}}
+/* Farbfolge Startseite: „Zwei Wege“ dunkel wie der Header (keine Kante unter dem Hero), Plattform hell */
+.cases{background:#0a1c35}
+.cases .section-heading .eyebrow{color:#2ec4b6}
+.cases .section-heading h2{color:#fff}
+.cases .benefit-card{box-shadow:0 24px 48px rgba(2,10,24,.45)}
+.platform{background:#fff;color:#0b1f3b}
+.platform p{color:#33475e}
+.platform .eyebrow,.platform .platform-heading .eyebrow,.platform .resources .eyebrow{color:#127e74}
+.platform .step-number{color:#127e74}
+.platform .product figcaption,.platform .privacy-note{color:#527083}
+.platform .case-close,.platform .resource-way+.resource-way{border-top-color:#e2e9ee}
+.platform .platform-tabs button{border-color:#c9d6df;color:#0b1f3b}
+.platform .platform-tabs button:hover{background:#f3f7f9;border-color:#9fb4c2}
+.platform .platform-tabs button[aria-selected=true],.platform .platform-tabs button[aria-selected=true]:hover{background:#0b1f3b;border-color:#0b1f3b;color:#fff}
+.platform .product-preview,.platform .product-shot{box-shadow:0 18px 40px rgba(11,31,59,.14)}
