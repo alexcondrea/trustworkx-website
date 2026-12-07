@@ -25,8 +25,28 @@
       btn.setAttribute('aria-expanded', String(open));
       panel.hidden = !open;
       label.textContent = open ? 'Weniger anzeigen' : 'Alle Leistungen anzeigen';
+      equalizeCards();
     });
   });
+
+  /* Zugeklappt sind alle Paketkarten gleich hoch („Alle Leistungen anzeigen“ auf einer Linie);
+     aufgeklappt wächst nur die angeklickte Karte. */
+  var priceCards = [].slice.call(document.querySelectorAll('#preise .price-card'));
+  function equalizeCards() {
+    if (!priceCards.length) return;
+    priceCards.forEach(function (c) { c.style.minHeight = ''; });
+    var max = 0;
+    priceCards.forEach(function (c) {
+      var more = c.querySelector('.features-more');
+      var extra = more && !more.hidden ? more.getBoundingClientRect().height + parseFloat(getComputedStyle(more).marginTop || 0) : 0;
+      max = Math.max(max, c.getBoundingClientRect().height - extra);
+    });
+    priceCards.forEach(function (c) { c.style.minHeight = Math.ceil(max) + 'px'; });
+  }
+  equalizeCards();
+  window.addEventListener('load', equalizeCards);
+  window.addEventListener('resize', equalizeCards);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(equalizeCards);
 
   /* Pakete auf dem Handy: nebeneinander zum Wischen, Paketnamen darüber springen zum Paket.
      Beim Laden steht das empfohlene Paket in der Mitte. Desktop bleibt unverändert. */
