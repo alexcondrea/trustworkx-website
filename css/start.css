@@ -300,3 +300,5 @@ html.lenis,html.lenis body{height:auto}
 @media(max-width:680px) and (prefers-reduced-motion:reduce){#preise .pricing-grid{scroll-behavior:auto}}
 /* Paketkarten wachsen einzeln beim Aufklappen (gleiche Mindesthöhe setzt start-integration.js) */
 #preise .pricing-grid{align-items:start}
+/* „Zwei Wege“ setzt die zentrierte Achse des Headers fort */
+.cases .section-heading{text-align:center}
