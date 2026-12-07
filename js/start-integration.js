@@ -25,8 +25,69 @@
       btn.setAttribute('aria-expanded', String(open));
       panel.hidden = !open;
       label.textContent = open ? 'Weniger anzeigen' : 'Alle Leistungen anzeigen';
+      equalizeCards();
     });
   });
+
+  /* Zugeklappt sind alle Paketkarten gleich hoch („Alle Leistungen anzeigen“ auf einer Linie);
+     aufgeklappt wächst nur die angeklickte Karte. */
+  var priceCards = [].slice.call(document.querySelectorAll('#preise .price-card'));
+  function equalizeCards() {
+    if (!priceCards.length) return;
+    priceCards.forEach(function (c) { c.style.minHeight = ''; });
+    var max = 0;
+    priceCards.forEach(function (c) {
+      var more = c.querySelector('.features-more');
+      var extra = more && !more.hidden ? more.getBoundingClientRect().height + parseFloat(getComputedStyle(more).marginTop || 0) : 0;
+      max = Math.max(max, c.getBoundingClientRect().height - extra);
+    });
+    priceCards.forEach(function (c) { c.style.minHeight = Math.ceil(max) + 'px'; });
+  }
+  equalizeCards();
+  window.addEventListener('load', equalizeCards);
+  window.addEventListener('resize', equalizeCards);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(equalizeCards);
+
+  /* Pakete auf dem Handy: nebeneinander zum Wischen, Paketnamen darüber springen zum Paket.
+     Beim Laden steht das empfohlene Paket in der Mitte. Desktop bleibt unverändert. */
+  var grid = document.querySelector('.pricing-grid');
+  var planButtons = [].slice.call(document.querySelectorAll('[data-plan-target]'));
+  if (grid && planButtons.length) {
+    var planCards = [].slice.call(grid.querySelectorAll('.price-card'));
+    var narrow = matchMedia('(max-width: 680px)');
+    var calm = matchMedia('(prefers-reduced-motion: reduce)');
+    var cardFor = function (name) {
+      return planCards.filter(function (c) { var h = c.querySelector('h3'); return h && h.textContent.trim() === name; })[0];
+    };
+    var centerOn = function (card, smooth) {
+      if (!card) return;
+      grid.scrollTo({ left: card.offsetLeft - (grid.clientWidth - card.offsetWidth) / 2, behavior: smooth ? 'smooth' : 'auto' });
+    };
+    var markCurrent = function () {
+      var mid = grid.scrollLeft + grid.clientWidth / 2, best = null, dist = Infinity;
+      planCards.forEach(function (c) { var d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (d < dist) { dist = d; best = c; } });
+      planButtons.forEach(function (btn) {
+        var on = best && cardFor(btn.dataset.planTarget) === best;
+        if (on) btn.setAttribute('aria-current', 'true'); else btn.removeAttribute('aria-current');
+      });
+    };
+    planButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () { centerOn(cardFor(btn.dataset.planTarget), !calm.matches); });
+    });
+    var ticking = false;
+    grid.addEventListener('scroll', function () {
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(function () { ticking = false; markCurrent(); });
+    }, { passive: true });
+    var startPosition = function () {
+      if (!narrow.matches) return;
+      centerOn(grid.querySelector('.price-card.recommended') || planCards[0], false);
+      markCurrent();
+    };
+    startPosition();
+    window.addEventListener('load', startPosition);
+    narrow.addEventListener('change', startPosition);
+  }
 
   /* Header-Glaswellen (nur Desktop): Kreuzungspunkt (50 % / 61 % der Grafik) hinter das Signet legen */
   var waves = document.querySelector('.hero-waves-box');
